@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 820" font-family="Helvetica, Arial, sans-serif">
+<defs>
+  <marker id="arr" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#475569"/></marker>
+  <marker id="arrd" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#94a3b8"/></marker>
+  <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.18"/></filter>
+</defs>
+<rect x="0" y="0" width="1060" height="820" fill="#f8fafc"/>
+<text x="530" y="40" text-anchor="middle" font-size="26" font-weight="700" fill="#0f172a">MedChem — Multi-Agent Medicinal-Chemistry Extractor</text>
+<text x="530" y="62" text-anchor="middle" font-size="14" fill="#64748b">PDF → (parallel extraction) → SAR reasoning → review → SQLite → cross-paper knowledge</text>
+<rect x="450" y="80" width="160" height="40" rx="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5" filter="url(#sh)"/>
+<text x="530" y="105" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">📄  Paper / Patent PDF</text>
+<rect x="440" y="150" width="180" height="40" rx="10" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5" filter="url(#sh)"/>
+<text x="530" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">loader</text>
+<text x="530" y="184" text-anchor="middle" font-size="11" fill="#475569">render pages · extract text</text>
+<path d="M530,120 L530,150" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<rect x="770" y="150" width="250" height="40" rx="10" fill="#fbcfe8" stroke="#db2777" stroke-width="1.5" filter="url(#sh)"/>
+<text x="895" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#9d174d">MarkushGenusAgent</text>
+<text x="895" y="182" text-anchor="middle" font-size="11" fill="#9d174d">patents · claim-1 generic formula</text>
+<path d="M610,100 L770,160" stroke="#db2777" stroke-width="2" fill="none" stroke-dasharray="5,4" marker-end="url(#arrd)"/>
+<rect x="655.2" y="109" width="89.6" height="16" rx="3" fill="#f8fafc" opacity="0.95"/>
+<text x="700" y="120" text-anchor="middle" font-size="11" fill="#db2777" font-style="italic">patents only</text>
+<rect x="40" y="220" width="690" height="150" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="60" y="243" text-anchor="start" font-size="15" font-weight="700" fill="#1d4ed8">🔬  EXTRACTION TEAM</text>
+<text x="250" y="243" text-anchor="start" font-size="11" fill="#3b82f6">— 4 agents run in parallel (ThreadPool)</text>
+<rect x="60" y="265" width="150" height="85" rx="10" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5" filter="url(#sh)"/>
+<text x="135" y="295" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">MolAgent</text>
+<text x="135" y="315" text-anchor="middle" font-size="11" fill="#1e40af">SMILES · scaffolds</text>
+<text x="135" y="332" text-anchor="middle" font-size="11" fill="#1e40af">R-groups</text>
+<rect x="230" y="265" width="150" height="85" rx="10" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5" filter="url(#sh)"/>
+<text x="305" y="295" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">BioAgent</text>
+<text x="305" y="315" text-anchor="middle" font-size="11" fill="#1e40af">IC50/EC50/Ki</text>
+<text x="305" y="332" text-anchor="middle" font-size="11" fill="#1e40af">ADME</text>
+<rect x="400" y="265" width="150" height="85" rx="10" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5" filter="url(#sh)"/>
+<text x="475" y="295" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">SynAgent</text>
+<text x="475" y="315" text-anchor="middle" font-size="11" fill="#1e40af">schemes · conditions</text>
+<text x="475" y="332" text-anchor="middle" font-size="11" fill="#1e40af">yields</text>
+<rect x="570" y="265" width="150" height="85" rx="10" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5" filter="url(#sh)"/>
+<text x="645" y="295" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">TargetAgent</text>
+<text x="645" y="315" text-anchor="middle" font-size="11" fill="#1e40af">gene · UniProt</text>
+<text x="645" y="332" text-anchor="middle" font-size="11" fill="#1e40af">PDB IDs</text>
+<path d="M530,190 L385,220" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<rect x="395.2" y="195" width="89.6" height="16" rx="3" fill="#f8fafc" opacity="0.95"/>
+<text x="440" y="206" text-anchor="middle" font-size="11" fill="#64748b" font-style="italic">pages + text</text>
+<rect x="760" y="220" width="260" height="150" rx="14" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
+<text x="890" y="243" text-anchor="middle" font-size="14" font-weight="700" fill="#6d28d9">👁  VISION SERVICES</text>
+<rect x="775" y="260" width="230" height="44" rx="10" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.5" filter="url(#sh)"/>
+<text x="890" y="282" text-anchor="middle" font-size="13" font-weight="700" fill="#5b21b6">table_detector</text>
+<text x="890" y="297" text-anchor="middle" font-size="11" fill="#6d28d9">TATR table detection</text>
+<rect x="775" y="312" width="230" height="46" rx="10" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.5" filter="url(#sh)"/>
+<text x="890" y="334" text-anchor="middle" font-size="13" font-weight="700" fill="#5b21b6">OCSR</text>
+<text x="890" y="349" text-anchor="middle" font-size="11" fill="#6d28d9">MolScribe + MolDet (fallback)</text>
+<path d="M730,295 L760,295" stroke="#8b5cf6" stroke-width="2" fill="none" stroke-dasharray="5,4" marker-end="url(#arrd)"/>
+<path d="M760,318 L730,318" stroke="#8b5cf6" stroke-width="2" fill="none" stroke-dasharray="5,4" marker-end="url(#arrd)"/>
+<rect x="700.2" y="267" width="89.6" height="16" rx="3" fill="#f8fafc" opacity="0.95"/>
+<text x="745" y="278" text-anchor="middle" font-size="11" fill="#7c3aed" font-style="italic">vision calls</text>
+<rect x="40" y="415" width="560" height="150" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+<text x="60" y="438" text-anchor="start" font-size="15" font-weight="700" fill="#047857">🧠  REASONING TEAM</text>
+<text x="255" y="438" text-anchor="start" font-size="11" fill="#10b981">— sequential</text>
+<rect x="55" y="460" width="150" height="85" rx="10" fill="#d1fae5" stroke="#10b981" stroke-width="1.5" filter="url(#sh)"/>
+<text x="130" y="488" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">reaction_</text>
+<text x="130" y="503" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">processor</text>
+<text x="130" y="523" text-anchor="middle" font-size="11" fill="#047857">join L1+L2 rxns</text>
+<rect x="225" y="460" width="150" height="85" rx="10" fill="#d1fae5" stroke="#10b981" stroke-width="1.5" filter="url(#sh)"/>
+<text x="300" y="492" text-anchor="middle" font-size="14" font-weight="700" fill="#065f46">SARAgent</text>
+<text x="300" y="512" text-anchor="middle" font-size="11" fill="#047857">matched pairs</text>
+<text x="300" y="528" text-anchor="middle" font-size="11" fill="#047857">+ rationale</text>
+<rect x="420" y="460" width="150" height="85" rx="10" fill="#d1fae5" stroke="#10b981" stroke-width="1.5" filter="url(#sh)"/>
+<text x="495" y="492" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">ReviewerAgent</text>
+<text x="495" y="512" text-anchor="middle" font-size="11" fill="#047857">verify vs PDF</text>
+<text x="495" y="528" text-anchor="middle" font-size="11" fill="#047857">· flags</text>
+<path d="M205,502 L225,502" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<path d="M375,502 L420,502" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<path d="M300,370 L300,415" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<rect x="245.0" y="382" width="110.0" height="16" rx="3" fill="#f8fafc" opacity="0.95"/>
+<text x="300" y="393" text-anchor="middle" font-size="11" fill="#64748b" font-style="italic">Mol · Bio · Syn</text>
+<path d="M120,370 L130,460" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<rect x="80.8" y="404" width="28.4" height="16" rx="3" fill="#f8fafc" opacity="0.95"/>
+<text x="95" y="415" text-anchor="middle" font-size="11" fill="#10b981" font-style="italic">Syn</text>
+<rect x="630" y="415" width="390" height="150" rx="14" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.5"/>
+<text x="650" y="438" text-anchor="start" font-size="14" font-weight="700" fill="#be123c">🧬  DECOMPOSITION TEAM</text>
+<text x="940" y="438" text-anchor="end" font-size="11" fill="#f43f5e">TPD</text>
+<rect x="648" y="460" width="170" height="85" rx="10" fill="#ffe4e6" stroke="#f43f5e" stroke-width="1.5" filter="url(#sh)"/>
+<text x="733" y="490" text-anchor="middle" font-size="14" font-weight="700" fill="#9f1239">ProtacAgent</text>
+<text x="733" y="510" text-anchor="middle" font-size="11" fill="#be123c">warhead · linker</text>
+<text x="733" y="526" text-anchor="middle" font-size="11" fill="#be123c">· E3 ligand</text>
+<rect x="835" y="460" width="170" height="85" rx="10" fill="#ffe4e6" stroke="#f43f5e" stroke-width="1.5" filter="url(#sh)"/>
+<text x="920" y="490" text-anchor="middle" font-size="14" font-weight="700" fill="#9f1239">GlueAgent</text>
+<text x="920" y="510" text-anchor="middle" font-size="11" fill="#be123c">E3 · neo-substrate</text>
+<text x="920" y="526" text-anchor="middle" font-size="11" fill="#be123c">· ternary Kd</text>
+<path d="M620,370 L760,415" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<rect x="665.4" y="382" width="69.19999999999999" height="16" rx="3" fill="#f8fafc" opacity="0.95"/>
+<text x="700" y="393" text-anchor="middle" font-size="11" fill="#f43f5e" font-style="italic">compounds</text>
+<path d="M430.0,620 A100.0,10 0 0 1 630.0,620 L630.0,670 A100.0,10 0 0 1 430.0,670 Z" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M430.0,620 A100.0,10 0 0 0 630.0,620" fill="none" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="530" y="648" text-anchor="middle" font-size="16" font-weight="700" fill="#854d0e">SQLite</text>
+<text x="530" y="666" text-anchor="middle" font-size="11" fill="#a16207">medchem.db</text>
+<path d="M280,565 L470,612" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<path d="M733,565 L580,612" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<path d="M895,190 L895,400 L640,400 L640,628 L630,628" stroke="#db2777" stroke-width="2" fill="none" stroke-dasharray="5,4" marker-end="url(#arrd)"/>
+<rect x="330" y="710" width="230" height="70" rx="10" fill="#fae8ff" stroke="#a855f7" stroke-width="1.5" filter="url(#sh)"/>
+<text x="445" y="740" text-anchor="middle" font-size="13" font-weight="700" fill="#7e22ce">KnowledgeIntegrationAgent</text>
+<text x="445" y="760" text-anchor="middle" font-size="11" fill="#9333ea">cross-paper synthesis</text>
+<path d="M670.0,725 A100.0,10 0 0 1 870.0,725 L870.0,773 A100.0,10 0 0 1 670.0,773 Z" fill="#f3e8ff" stroke="#a855f7" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M670.0,725 A100.0,10 0 0 0 870.0,725" fill="none" stroke="#a855f7" stroke-width="1.5"/>
+<text x="770" y="752" text-anchor="middle" font-size="15" font-weight="700" fill="#6b21a8">MemPalace</text>
+<text x="770" y="769" text-anchor="middle" font-size="11" fill="#7e22ce">distilled SAR wisdom</text>
+<path d="M500,680 L460,710" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<rect x="453.6" y="686" width="82.8" height="16" rx="3" fill="#f8fafc" opacity="0.95"/>
+<text x="495" y="697" text-anchor="middle" font-size="11" fill="#64748b" font-style="italic">all records</text>
+<path d="M560,745 L670,745" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<rect x="583.8" y="726" width="62.4" height="16" rx="3" fill="#f8fafc" opacity="0.95"/>
+<text x="615" y="737" text-anchor="middle" font-size="11" fill="#64748b" font-style="italic">insights</text>
+<g transform="translate(60,706)">
+<rect x="0" y="0" width="210" height="58" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<path d="M12,20 L42,20" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+<text x="50" y="24" font-size="11" fill="#334155">data / control flow</text>
+<path d="M12,42 L42,42" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrd)"/>
+<text x="50" y="46" font-size="11" fill="#334155">uses / optional / patents-only</text>
+</g>
+</svg>

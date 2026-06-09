@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Weekly patent competitive-watch (Mondays 07:00).
+
+  Install:
+    cp extractor/intel/com.medchem.patentwatch.plist ~/Library/LaunchAgents/
+    launchctl load ~/Library/LaunchAgents/com.medchem.patentwatch.plist
+  Uninstall:
+    launchctl unload ~/Library/LaunchAgents/com.medchem.patentwatch.plist
+
+  The command is idempotent (the `discovered` seen-set guarantees no pub
+  is re-extracted), so a missed/overlapping trigger is harmless.
+
+  cron equivalent:
+    0 7 * * 1  cd /path/to/medchem && \
+      /Users/Yvonne/opt/anaconda3/bin/python -m extractor.intel.run monitor \
+      >> extractor/intel/digests/cron.log 2>&1
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.medchem.patentwatch</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/Yvonne/opt/anaconda3/bin/python</string>
+        <string>-m</string>
+        <string>extractor.intel.run</string>
+        <string>monitor</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/path/to/medchem</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>EXTRACTOR_OCSR_HINTS</key>
+        <string>1</string>
+        <key>EXTRACTOR_OCR</key>
+        <string>1</string>
+    </dict>
+
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Weekday</key><integer>1</integer>
+        <key>Hour</key><integer>7</integer>
+        <key>Minute</key><integer>0</integer>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>/path/to/medchem/extractor/intel/digests/launchd.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/path/to/medchem/extractor/intel/digests/launchd.err.log</string>
+</dict>
+</plist>

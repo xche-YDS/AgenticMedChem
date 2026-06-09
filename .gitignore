@@ -1,0 +1,82 @@
+# ──────────────────────────────────────────────────────────────────────────
+# MedChem multi-agent extractor — .gitignore
+# Code only. All papers, extracted data, caches, and databases are excluded.
+# ──────────────────────────────────────────────────────────────────────────
+
+# ── Python ──
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
+venv/
+env/
+
+# ── OS / editor cruft ──
+.DS_Store
+*.swp
+*~
+
+# ── Local Claude settings ──
+.claude/
+
+# ── Databases ──
+*.db
+*.db.bak-*
+*.sqlite
+*.sqlite3
+
+# ── Source papers & rendered pages (never commit the literature) ──
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+*.docx
+
+# ── LLM response caches ──
+llm_cache/
+llm_cache_opus47/
+extractor/llm_cache/
+extractor/llm_cache_opus47/
+
+# ── Per-paper / per-run working dirs ──
+work/
+extractor/work/
+extractor/patents/work/
+extractor/patents/incoming/
+extractor/patents/cache/
+
+# ── Extracted patent data (derived from papers — output, not code) ──
+extractor/patents/results/
+
+# ── Patent download manifests (lists of patents to fetch — data) ──
+extractor/patents/incoming/*.csv
+extractor/patents/incoming/*.tsv
+
+# ── Issue / run output dirs (e.g. 031226-69-5, 040426-69-7) ──
+/[0-9][0-9][0-9][0-9][0-9][0-9]-*/
+extractor/[0-9][0-9][0-9][0-9][0-9][0-9]-*/
+
+# ── Generated intel digests ──
+extractor/intel/digests/
+
+# ── Scraped patent data dumps (data, not code) ──
+extractor/patents/discovered*.txt
+extractor/patents/discovered*.txt.json
+extractor/patents/glues_curated.json
+extractor/patents/glues_curated.txt
+
+# ── Loose top-level cache blobs (sha256.json) ──
+/*.json
+*.bak-*
+
+# ── Backups ──
+*.bak
+
+# ── Unrelated utility (not part of the agent) ──
+/yt_to_docx.py

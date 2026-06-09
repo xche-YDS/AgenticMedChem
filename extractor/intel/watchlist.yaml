@@ -1,0 +1,35 @@
+# Patent competitive-intelligence watchlist.
+# Fully user-editable — adding an entry is a one-line change, no code edit.
+# `monitor` crawls competitors + targets + chemotypes across `jurisdictions`.
+
+competitors:                 # assignee strings — English AND Chinese both work
+  - "Revolution Medicines"    # RevMed — RAS(ON) tri-complex franchise
+  - "Monte Rosa Therapeutics"
+  - "Kymera Therapeutics"
+  - "Arvinas"
+  - "正大天晴"                 # Chia Tai Tianqing
+  - "百济神州"                 # BeiGene
+  - "恒瑞医药"                 # Jiangsu Hengrui
+
+targets:                     # proteins / oncogenes / E3s / neo-substrates
+  - "KRAS"
+  - "KRAS G12D"
+  - "RAS"
+  - "SOS1"
+  - "SHP2"
+  - "GSPT1"
+  - "IKZF2"
+  - "CDK12"
+
+chemotypes:                  # scaffold / mechanism keyword phrases
+  - "RAS(ON)"
+  - "tri-complex inhibitor"
+  - "molecular glue"
+  - "glutarimide"
+  - "cereblon"
+
+cpc_codes: ["C07D", "A61K31"]        # optional narrowing (informational)
+jurisdictions: ["US", "EP", "CN", "WO"]
+lookback_days: 180                    # monitor forward-watch horizon (priority date)
+since_year: 2015                      # historical-bootstrap floor (priority year)
+max_extract_per_run: 25               # cap auto-extractions/run (rate-limit safety)
