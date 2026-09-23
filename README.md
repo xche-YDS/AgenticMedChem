@@ -1,3 +1,5 @@
+
+
 # AgenticMedChem — Multi-Agent Medicinal-Chemistry Extractor
 
 > Agentic AI that works like a virtual medicinal chemist.
@@ -10,7 +12,7 @@ cross-paper knowledge layer.
 
 The LLM calls run through the local Claude CLI (Max plan) — no API keys, no
 pay-as-you-go. Vision-heavy SAR tables are read with a two-pass crop strategy,
-with a MolScribe + MolDet OCSR fallback for chemical structures.
+with a MolScribe + MolDetv2 OCSR fallback for chemical structures.
 
 <p align="center">
   <img src="docs/agent-teams.svg" alt="MedChem agent teams" width="900">
@@ -35,7 +37,7 @@ flowchart TB
     subgraph VISION["👁 Vision services"]
         direction LR
         TATR[table_detector<br/>TATR table bbox]
-        OCSR[OCSR<br/>MolScribe + MolDet]
+        OCSR[OCSR<br/>MolScribe + MolDetv2]
     end
     MOL -.uses.-> TATR
     BIO -.uses.-> TATR
@@ -80,7 +82,7 @@ flowchart TB
 | | `SynAgent` | Synthetic routes — Level 1 scheme drawing (vision) + Level 2 reagents/conditions (deterministic text parse). |
 | | `TargetAgent` | Target protein, gene symbol, UniProt, and deposited/cited PDB IDs (text-only). |
 | **Vision services** | `table_detector` | Microsoft TATR table detection/structure for high-DPI crops. |
-| | `ocsr` | MolScribe + MolDet optical chemical-structure recognition fallback. |
+| | `ocsr` | MolScribe + MolDetv2 optical chemical-structure recognition fallback. |
 | **Decomposition (TPD)** | `ProtacAgent` | Splits bifunctional degraders into warhead + linker + E3 ligand. |
 | | `GlueAgent` | Molecular-glue decomposition: E3 ligase, neo-substrate, ternary Kd, DC50/Dmax. |
 | **Reasoning** (sequential) | `SARAgent` | Matched molecular pairs + authors' SAR rationale, labelled by `target_context`. |
